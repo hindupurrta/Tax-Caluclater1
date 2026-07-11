@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Tax Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+	
+		<a href="../index.html">Go to Home Page</a>
+        <h1>  <a href="../index.html">Vehicle Tax Calculator</a></h1>
+                
+        <form id="taxForm">
+            <div class="form-group">
+                <label for="vehicleClass">Vehicle Class</label>
+                <select id="vehicleClass" required>
+                    <option value="">Select Vehicle Class</option>
+                    <option value="motorcycle">Motorcycle/Scooter</option>
+                    <option value="car">Car/Cab</option>
+                    <option value="goods">Goods Vehicles Up To 3000 Kgs</option>
+                    <option value="construction">Construction Equipment Vehicle</option>
+                </select>
+                <div id="vehicleClassError" class="error">Please select a vehicle class</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="vehicleCost">Vehicle Cost (INR)</label>
+                <input type="number" id="vehicleCost" min="1" required>
+                <div id="vehicleCostError" class="error">Please enter a valid vehicle cost</div>
+            </div>
+            
+            <div class="form-group">
+                <label>Registration Dates</label>
+                <div class="date-row">
+                    <div class="date-col">
+                        <label for="tempRegDate">Temporary Registration Date</label>
+                        <input type="date" id="tempRegDate" class="date-input" required>
+                        <div id="tempRegDateError" class="error">Please select a valid date</div>
+                    </div>
+                    <div class="date-col">
+                        <label for="regDate">Present Date</label>
+                        <input type="date" id="regDate" class="date-input" required>
+                        <div id="regDateError" class="error">Please select a valid date</div>
+                    </div>
+                </div>
+            </div>
+            
+            <button type="submit">Calculate Tax</button>
+        </form>
+        
+        <div id="ageDisplay" class="age-display" style="display: none;">
+            Vehicle Age: <span id="ageYears">0</span> years, <span id="ageMonths">0</span> months, <span id="ageDays">0</span> days
+        </div>
+        
+        <div id="results" class="results">
+            <h2>Tax Calculation Results</h2>
+            
+            <div class="result-item tax">
+                <span>Tax Amount (<span id="taxRate">0</span>%)</span>
+                <span id="taxAmount">₹0</span>
+            </div>
+            
+            <div class="result-item penalty">
+                <span>Penalty (<span id="penaltyRate">0</span>%)</span>
+                <span id="penaltyAmount">₹0</span>
+            </div>
+            
+            <div class="result-item total">
+                <span>Total Payable</span>
+                <span id="totalAmount">₹0</span>
+            </div>
+        </div>
+		 .
+		</n>
+		<button onclick="location.reload()" style="background-color: brown; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer;">
+		Refresh
+		</button>
+
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

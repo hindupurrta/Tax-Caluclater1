@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Tax Calculator</title>
+    <style>
+        :root {
+            --primary: #3498db;
+            --secondary: #2ecc71;
+            --danger: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --border: #bdc3c7;
+        }
+        
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            margin: 0;
+            padding: 20px;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        select, input, .date-input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .date-row {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .date-col {
+            flex: 1;
+        }
+        
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: #2980b9;
+        }
+        
+        .results {
+            margin-top: 30px;
+            border-top: 1px solid var(--border);
+            padding-top: 20px;
+            display: none;
+        }
+        
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        
+        .tax {
+            background-color: rgba(46, 204, 113, 0.1);
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .penalty {
+            background-color: rgba(231, 76, 60, 0.1);
+            border-left: 4px solid var(--danger);
+        }
+        
+        .total {
+            background-color: rgba(52, 152, 219, 0.1);
+            border-left: 4px solid var(--primary);
+            font-weight: bold;
+        }
+        
+        .error {
+            color: var(--danger);
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .age-display {
+            background-color: rgba(189, 195, 199, 0.1);
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        @media (max-width: 600px) {
+            .date-row {
+                flex-direction: column;
+            }
+            
+            .date-col {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Vehicle Tax Calculator</h1>
+        
+        <form id="taxForm">
+            <div class="form-group">
+                <label for="vehicleClass">Vehicle Class</label>
+                <select id="vehicleClass" required>
+                    <option value="">Select Vehicle Class</option>
+                    <option value="motorcycle">Motorcycle/Scooter</option>
+                    <option value="car">Car/Cab</option>
+                    <option value="goods">Goods Vehicles Up To 3000 Kgs</option>
+                    <option value="construction">Construction Equipment Vehicle</option>
+                </select>
+                <div id="vehicleClassError" class="error">Please select a vehicle class</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="vehicleCost">Vehicle Cost (INR)</label>
+                <input type="number" id="vehicleCost" min="1" required>
+                <div id="vehicleCostError" class="error">Please enter a valid vehicle cost</div>
+            </div>
+            
+            <div class="form-group">
+                <label>Registration Dates</label>
+                <div class="date-row">
+                    <div class="date-col">
+                        <label for="tempRegDate">Temporary Registration Date</label>
+                        <input type="date" id="tempRegDate" class="date-input" required>
+                        <div id="tempRegDateError" class="error">Please select a valid date</div>
+                    </div>
+                    <div class="date-col">
+                        <label for="regDate">Registration Date</label>
+                        <input type="date" id="regDate" class="date-input" required>
+                        <div id="regDateError" class="error">Please select a valid date</div>
+                    </div>
+                </div>
+            </div>
+            
+            <button type="submit">Calculate Tax</button>
+        </form>
+        
+        <div id="ageDisplay" class="age-display" style="display: none;">
+            Vehicle Age: <span id="ageYears">0</span> years, <span id="ageMonths">0</span> months, <span id="ageDays">0</span> days
+        </div>
+        
+        <div id="results" class="results">
+            <h2>Tax Calculation Results</h2>
+            
+            <div class="result-item tax">
+                <span>Tax Amount (<span id="taxRate">0</span>%)</span>
+                <span id="taxAmount">₹0</span>
+            </div>
+            
+            <div class="result-item penalty">
+                <span>Penalty (<span id="penaltyRate">0</span>%)</span>
+                <span id="penaltyAmount">₹0</span>
+            </div>
+            
+            <div class="result-item total">
+                <span>Total Payable</span>
+                <span id="totalAmount">₹0</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('taxForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Reset errors
+            document.querySelectorAll('.error').forEach(el => el.style.display = 'none');
+            
+            // Validate form
+            if (!validateForm()) {
+                return;
+            }
+            
+            // Get form values
+            const vehicleClass = document.getElementById('vehicleClass').value;
+            const vehicleCost = parseFloat(document.getElementById('vehicleCost').value);
+            const tempRegDate = new Date(document.getElementById('tempRegDate').value);
+            const regDate = new Date(document.getElementById('regDate').value);
+            const today = new Date();
+            
+            // Calculate vehicle age
+            const age = calculateAge(tempRegDate, today);
+            displayAge(age);
+            
+            // Calculate tax
+            const taxInfo = calculateTax(vehicleClass, vehicleCost, age);
+            
+            // Calculate penalty
+            const penaltyInfo = calculatePenalty(taxInfo.taxAmount, tempRegDate, today);
+            
+            // Display results
+            displayResults(taxInfo, penaltyInfo);
+        });
+        
+        function validateForm() {
+            let isValid = true;
+            
+            // Validate vehicle class
+            const vehicleClass = document.getElementById('vehicleClass').value;
+            if (!vehicleClass) {
+                document.getElementById('vehicleClassError').style.display = 'block';
+                isValid = false;
+            }
+            
+            // Validate vehicle cost
+            const vehicleCost = document.getElementById('vehicleCost').value;
+            if (!vehicleCost || parseFloat(vehicleCost) <= 0) {
+                document.getElementById('vehicleCostError').style.display = 'block';
+                isValid = false;
+            }
+            
+            // Validate dates
+            const tempRegDate = document.getElementById('tempRegDate').value;
+            const regDate = document.getElementById('regDate').value;
+            const today = new Date().toISOString().split('T')[0];
+            
+            if (!tempRegDate) {
+                document.getElementById('tempRegDateError').style.display = 'block';
+                isValid = false;
+            } else if (tempRegDate > today) {
+                document.getElementById('tempRegDateError').textContent = 'Temporary registration date cannot be in the future';
+                document.getElementById('tempRegDateError').style.display = 'block';
+                isValid = false;
+            }
+            
+            if (!regDate) {
+                document.getElementById('regDateError').style.display = 'block';
+                isValid = false;
+            } else if (regDate > today) {
+                document.getElementById('regDateError').textContent = 'Registration date cannot be in the future';
+                document.getElementById('regDateError').style.display = 'block';
+                isValid = false;
+            } else if (regDate < tempRegDate) {
+                document.getElementById('regDateError').textContent = 'Registration date cannot be before temporary registration date';
+                document.getElementById('regDateError').style.display = 'block';
+                isValid = false;
+            }
+            
+            return isValid;
+        }
+        
+        function calculateAge(startDate, endDate) {
+            let years = endDate.getFullYear() - startDate.getFullYear();
+            let months = endDate.getMonth() - startDate.getMonth();
+            let days = endDate.getDate() - startDate.getDate();
+            
+            if (days < 0) {
+                months--;
+                // Get the last day of the previous month
+                const lastDayOfMonth = new Date(
+                    endDate.getFullYear(),
+                    endDate.getMonth(),
+                    0
+                ).getDate();
+                days += lastDayOfMonth;
+            }
+            
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+            
+            // Calculate total days for penalty calculation
+            const timeDiff = endDate - startDate;
+            const totalDays = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
+            
+            return {
+                years,
+                months,
+                days,
+                totalDays
+            };
+        }
+        
+        function displayAge(age) {
+            document.getElementById('ageYears').textContent = age.years;
+            document.getElementById('ageMonths').textContent = age.months;
+            document.getElementById('ageDays').textContent = age.days;
+            document.getElementById('ageDisplay').style.display = 'block';
+        }
+        
+        function calculateTax(vehicleClass, vehicleCost, age) {
+            let taxRate = 0;
+            
+            switch(vehicleClass) {
+                case 'motorcycle':
+                    taxRate = vehicleCost <= 50000 ? 9 : 12;
+                    break;
+                case 'car':
+                    if (vehicleCost <= 500000) {
+                        taxRate = 13;
+                    } else if (vehicleCost <= 1000000) {
+                        taxRate = 14;
+                    } else if (vehicleCost <= 2000000) {
+                        taxRate = 17;
+                    } else {
+                        taxRate = 18;
+                    }
+                    break;
+                case 'goods':
+                    taxRate = 7;
+                    break;
+                case 'construction':
+                    taxRate = 7.5;
+                    break;
+            }
+            
+            let taxAmount = (vehicleCost * taxRate / 100);
+            
+            // Round tax amount to nearest 10
+            taxAmount = Math.round(taxAmount / 10) * 10;
+            
+            return {
+                taxRate,
+                taxAmount
+            };
+        }
+        
+        function calculatePenalty(taxAmount, tempRegDate, currentDate) {
+            // Check if temporary registration month is different from current month
+            // AND at least 30 days have passed since temporary registration
+            const timeDiff = currentDate - tempRegDate;
+            const daysDiff = timeDiff / (1000 * 60 * 60 * 24);
+            
+            let penaltyRate = 0;
+            let penaltyAmount = 0;
+            
+            if (tempRegDate.getMonth() !== currentDate.getMonth() && daysDiff >= 30) {
+                // Calculate months difference
+                const monthsDiff = Math.floor(daysDiff / 30);
+                penaltyRate = monthsDiff * 1; // 1% per month
+                penaltyAmount = taxAmount * penaltyRate / 100;
+                
+                // Round penalty amount to nearest 10
+                penaltyAmount = Math.round(penaltyAmount / 10) * 10;
+            }
+            
+            return {
+                penaltyRate,
+                penaltyAmount
+            };
+        }
+        
+        function displayResults(taxInfo, penaltyInfo) {
+            // Format numbers with Indian comma separators
+            const formatter = new Intl.NumberFormat('en-IN', {
+                style: 'currency',
+                currency: 'INR',
+                minimumFractionDigits: 0, // Changed to 0 since we're rounding to tens
+                maximumFractionDigits: 0
+            });
+            
+            document.getElementById('taxRate').textContent = taxInfo.taxRate;
+            document.getElementById('taxAmount').textContent = formatter.format(taxInfo.taxAmount);
+            
+            document.getElementById('penaltyRate').textContent = penaltyInfo.penaltyRate;
+            document.getElementById('penaltyAmount').textContent = formatter.format(penaltyInfo.penaltyAmount);
+            
+            const totalAmount = taxInfo.taxAmount + penaltyInfo.penaltyAmount;
+            document.getElementById('totalAmount').textContent = formatter.format(totalAmount);
+            
+            document.getElementById('results').style.display = 'block';
+        }
+        
+        // Set default dates to today
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('tempRegDate').value = today;
+            document.getElementById('regDate').value = today;
+        });
+    </script>
+</body>
+</html>
