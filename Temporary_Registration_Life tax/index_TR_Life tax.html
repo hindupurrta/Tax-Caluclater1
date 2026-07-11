@@ -2,84 +2,102 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vehicle Tax Calculator</title>
-    <link rel="stylesheet" href="styles.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#1e40af">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="../manifest.json">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../modern-theme.css">
+    <title>TR / NOC Life Tax</title>
 </head>
 <body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-link">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                Home
+            </a>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <h1>TR / NOC Life Tax</h1>
+        <p>Calculate vehicle tax for temporary registration or NOC</p>
+    </div>
+
     <div class="container">
-	
-		<a href="../index.html">Go to Home Page</a>
-        <h1>  <a href="../index.html">Vehicle Tax Calculator</a></h1>
-                
-        <form id="taxForm">
-            <div class="form-group">
-                <label for="vehicleClass">Vehicle Class</label>
-                <select id="vehicleClass" required>
-                    <option value="">Select Vehicle Class</option>
-                    <option value="motorcycle">Motorcycle/Scooter</option>
-                    <option value="car">Car/Cab</option>
-                    <option value="goods">Goods Vehicles Up To 3000 Kgs</option>
-                    <option value="construction">Construction Equipment Vehicle</option>
-                </select>
-                <div id="vehicleClassError" class="error">Please select a vehicle class</div>
-            </div>
-            
-            <div class="form-group">
-                <label for="vehicleCost">Vehicle Cost (INR)</label>
-                <input type="number" id="vehicleCost" min="1" required>
-                <div id="vehicleCostError" class="error">Please enter a valid vehicle cost</div>
-            </div>
-            
-            <div class="form-group">
-                <label>Registration Dates</label>
-                <div class="date-row">
-                    <div class="date-col">
-                        <label for="tempRegDate">Temporary Registration Date</label>
-                        <input type="date" id="tempRegDate" class="date-input" required>
-                        <div id="tempRegDateError" class="error">Please select a valid date</div>
-                    </div>
-                    <div class="date-col">
-                        <label for="regDate">Present Date</label>
-                        <input type="date" id="regDate" class="date-input" required>
-                        <div id="regDateError" class="error">Please select a valid date</div>
+        <div class="form-card">
+            <form id="taxForm">
+                <div class="form-group">
+                    <label class="form-label" for="vehicleClass">Vehicle Class</label>
+                    <select id="vehicleClass" class="form-select" required>
+                        <option value="">Select Vehicle Class</option>
+                        <option value="motorcycle">Motorcycle / Scooter</option>
+                        <option value="car">Car / Cab</option>
+                        <option value="goods">Goods Vehicles (Up to 3000 Kgs)</option>
+                        <option value="construction">Construction Equipment Vehicle</option>
+                    </select>
+                    <div id="vehicleClassError" class="error-msg">Please select a vehicle class</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="vehicleCost">Vehicle Cost (Rs.)</label>
+                    <input type="number" id="vehicleCost" class="form-input" min="1" required placeholder="Enter vehicle cost">
+                    <div id="vehicleCostError" class="error-msg">Please enter a valid vehicle cost</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Registration Dates</label>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                        <div>
+                            <label class="form-label" for="tempRegDate" style="font-size: 13px; color: var(--gray);">Temp or Registration Date</label>
+                            <input type="date" id="tempRegDate" class="form-input" required>
+                            <div id="tempRegDateError" class="error-msg">Please select a valid date</div>
+                        </div>
+                        <div>
+                            <label class="form-label" for="regDate" style="font-size: 13px; color: var(--gray);">Present Date or NOC Issued Date</label>
+                            <input type="date" id="regDate" class="form-input" required>
+                            <div id="regDateError" class="error-msg">Please select a valid date</div>
+                        </div>
                     </div>
                 </div>
-            </div>
-            
-            <button type="submit">Calculate Tax</button>
-        </form>
-        
-        <div id="ageDisplay" class="age-display" style="display: none;">
-            Vehicle Age: <span id="ageYears">0</span> years, <span id="ageMonths">0</span> months, <span id="ageDays">0</span> days
-        </div>
-        
-        <div id="results" class="results">
-            <h2>Tax Calculation Results</h2>
-            
-            <div class="result-item tax">
-                <span>Tax Amount (<span id="taxRate">0</span>%)</span>
-                <span id="taxAmount">₹0</span>
-            </div>
-            
-            <div class="result-item penalty">
-                <span>Penalty (<span id="penaltyRate">0</span>%)</span>
-                <span id="penaltyAmount">₹0</span>
-            </div>
-            
-            <div class="result-item total">
-                <span>Total Payable</span>
-                <span id="totalAmount">₹0</span>
-            </div>
-        </div>
-		 .
-		</n>
-		<button onclick="location.reload()" style="background-color: brown; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer;">
-		Refresh
-		</button>
 
+                <div class="button-group">
+                    <button type="submit" class="btn btn-primary btn-block">Calculate Tax</button>
+                </div>
+            </form>
 
+            <div id="ageDisplay" class="age-display" style="display: none;">
+                <h3>Vehicle Age</h3>
+                <p><span id="ageYears">0</span> years, <span id="ageMonths">0</span> months, <span id="ageDays">0</span> days</p>
+            </div>
+
+            <div id="results" class="results-container" style="display: none;">
+                <div class="result-item tax">
+                    <span class="result-label">Tax (<span id="taxRate">0</span>%)</span>
+                    <span class="result-value">Rs. <span id="taxAmount">0</span></span>
+                </div>
+
+                <div class="result-item penalty">
+                    <span class="result-label">Penalty (<span id="penaltyRate">0</span>%)</span>
+                    <span class="result-value">Rs. <span id="penaltyAmount">0</span></span>
+                </div>
+
+                <div class="result-item total">
+                    <span class="result-label">Total Payable</span>
+                    <span class="result-value">Rs. <span id="totalAmount">0</span></span>
+                </div>
+            </div>
+
+            <div class="button-group" style="margin-top: 16px;">
+                <button onclick="location.reload()" class="btn btn-danger btn-block">Refresh</button>
+            </div>
+        </div>
     </div>
+
+    <footer class="footer">
+        <p>Tax Calculator App &copy; 2024</p>
+    </footer>
 
     <script src="script.js"></script>
 </body>

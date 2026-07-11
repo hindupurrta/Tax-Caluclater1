@@ -2,65 +2,94 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#1e40af">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="../manifest.json">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../modern-theme.css">
     <title>Goods Carrier Tax Calculator</title>
-    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="nav-link">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                Home
+            </a>
+        </div>
+    </nav>
 
-	<h1><a href="../index.html" class="external-link">Goods Carrier Quarterly Tax Calculator</a></h1>
-    
-    
-    <div class="form-container">
-        <div class="form-group">
-            <label for="startDate">Start Date:</label>
-            <input type="date" id="startDate" required>
+    <div class="page-header">
+        <h1>Goods Carrier Quarterly Tax</h1>
+        <p>Based on Gross Vehicle Weight (GVW)</p>
+    </div>
+
+    <div class="container">
+        <div class="form-card">
+            <div class="form-group">
+                <label class="form-label" for="startDate">Start Date</label>
+                <input type="date" id="startDate" class="form-input" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="endDate">End Date</label>
+                <input type="date" id="endDate" class="form-input" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="vehicleWeight">Vehicle Weight (kg)</label>
+                <input type="number" id="vehicleWeight" class="form-input" min="1" required placeholder="Enter weight in kg">
+            </div>
+
+            <div class="form-group">
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="highPenaltyCheckbox">
+                        <span>Apply 200% penalty (Detection Case)</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="articulatedCheckbox">
+                        <span>Articulated Vehicle (25% less tax)</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-primary" onclick="calculateTax()">Calculate Tax</button>
+                <button class="btn btn-danger" onclick="resetForm()">Reset</button>
+            </div>
         </div>
-        
-        <div class="form-group">
-            <label for="endDate">End Date:</label>
-            <input type="date" id="endDate" required>
-        </div>
-        
-        <div class="form-group">
-            <label for="vehicleWeight">Vehicle Weight (kg):</label>
-            <input type="number" id="vehicleWeight" min="1" required>
-        </div>
-        
-        <div class="checkbox-group">
-            <label class="checkbox-label">
-                <input type="checkbox" id="highPenaltyCheckbox"> Apply 200% penalty (Detection Case)
-            </label>
-            <label class="checkbox-label">
-                <input type="checkbox" id="articulatedCheckbox"> Articulated Vehicle (25% less tax)
-            </label>
-        </div>
-        
-        <div class="button-group">
-            <button class="calculate-btn" onclick="calculateTax()">Calculate Tax</button>
-            <button class="reset-btn" onclick="resetForm()">Reset</button>
+
+        <div id="resultSection" style="display: none;">
+            <div id="summaryInfo" class="summary-box"></div>
+
+            <div class="table-container">
+                <table id="resultsTable">
+                    <thead>
+                        <tr>
+                            <th>Quarter</th>
+                            <th>Period</th>
+                            <th>Months</th>
+                            <th>Tax (Rs.)</th>
+                            <th>Penalty (Rs.)</th>
+                            <th>Total (Rs.)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsBody">
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="button-group">
+                <button id="exportBtn" class="btn btn-success btn-block" onclick="exportToExcel()" style="display: none;">Export to Excel</button>
+            </div>
         </div>
     </div>
-    
-    <div id="resultSection" class="result-section">
-        <div id="summaryInfo" class="summary-info"></div>
-        <table id="resultsTable">
-            <thead>
-                <tr>
-                    <th>Quarter</th>
-                    <th>Period</th>
-                    <th>Months</th>
-                    <th>Calculated Tax (Rs)</th>
-                    <th>Penalty (Rs)</th>
-                    <th>Total (Rs)</th>
-                </tr>
-            </thead>
-            <tbody id="resultsBody">
-                <!-- Results will appear here -->
-            </tbody>
-        </table>
-        <button id="exportBtn" class="export-btn" onclick="exportToExcel()">Export to Excel</button>
-    </div>
+
+    <footer class="footer">
+        <p>Tax Calculator App &copy; 2024</p>
+    </footer>
 
     <script src="script.js"></script>
 </body>

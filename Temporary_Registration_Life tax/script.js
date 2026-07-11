@@ -188,12 +188,7 @@ function calculatePenalty(taxAmount, tempRegDate, currentDate) {
  }
 
 function displayResults(taxInfo, penaltyInfo) {
-    const formatter = new Intl.NumberFormat('en-IN', {
-        style: 'currency',
-        currency: 'INR',
-        minimumFractionDigits: 0,
-        maximumFractionDigits: 0
-    });
+    const formatter = new Intl.NumberFormat('en-IN');
     
     document.getElementById('taxRate').textContent = taxInfo.taxRate;
     document.getElementById('taxAmount').textContent = formatter.format(taxInfo.taxAmount);

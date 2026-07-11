@@ -2,235 +2,239 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Web Apps Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#1e40af">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="description" content="Vehicle Tax Calculator - Calculate Life Tax, Quarter Tax and more">
+    <link rel="manifest" href="manifest.json">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="modern-theme.css">
+    <title>Tax Calculator</title>
     <style>
-        :root {
-            --primary-color: #4a6fa5;
-            --secondary-color: #166088;
-            --accent-color: #4fc3f7;
-            --light-color: #f8f9fa;
-            --dark-color: #343a40;
-            --success-color: #28a745;
-            --warning-color: #ffc107;
-            --danger-color: #dc3545;
-        }
-        
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background-color: #f5f7fa;
-            margin: 0;
-            padding: 0;
-        }
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 2rem;
-        }
-        
-        header {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            color: white;
-            
+        .hero {
+            background: var(--gradient);
             text-align: center;
-            border-radius: 0 0 10px 20px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-            margin-bottom: 1rem;
+            padding: 70px 24px 90px;
         }
-        
-        h1 {
-            margin: 0;
-            font-size: 2.5rem;
+
+        .hero h1 {
+            font-size: 40px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 12px;
         }
-        
-        .subtitle {
-            font-weight: 300;
-            opacity: 0.9;
-            margin-top: 0.5rem;
+
+        .hero p {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.9);
         }
-        
+
         .apps-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 2rem;
+            gap: 24px;
+            margin-top: -40px;
+            position: relative;
+            z-index: 2;
+            padding: 0 24px;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
         }
-        
+
         .app-card {
             background: white;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-radius: var(--radius-xl);
+            padding: 36px 28px;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+            border: 1px solid var(--gray-light);
         }
-        
+
         .app-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-xl);
         }
-        
-        .app-card-header {
-            background: var(--primary-color);
-            color: white;
-            padding: 0.5rem;
-			font-size: 1.5rem;
+
+        .app-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 38px;
+            background: var(--lighter);
+            border: 1px solid var(--gray-light);
+        }
+
+        .app-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .app-card p {
+            font-size: 14px;
+            color: var(--gray);
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .app-card .btn {
+            width: 100%;
+        }
+
+        .theme-section {
             text-align: center;
+            padding: 44px 24px;
+            max-width: 600px;
+            margin: 44px auto 0;
         }
-        
-        .app-card-body {
-            padding: 1.5rem;
+
+        .theme-section h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gray);
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
-        
-        .app-card-title {
-            margin: 0;
-            font-size: 1.5rem;
+
+        .theme-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
         }
-        
-        .app-card-desc {
-            color: #666;
-            margin: 1rem 0;
-        }
-        
-        .app-card-footer {
-            padding: 1rem 1.5rem;
-            background: #f8f9fa;
-            border-top: 1px solid #eee;
-            text-align: center;
-        }
-        
-        .btn {
-            display: inline-block;
-            padding: 0.6rem 1.2rem;
-            background: var(--primary-color);
-            color: white;
-            text-decoration: none;
-            border-radius: 5px;
-            transition: background 0.3s ease;
-            font-weight: 500;
-        }
-        
-        .btn:hover {
-            background: var(--secondary-color);
-        }
-        
-        .theme-selector {
-            text-align: center;
-            margin: 1rem 0;
-        }
-        
+
         .theme-btn {
-            width: 30px;
-            height: 30px;
+            width: 44px;
+            height: 44px;
             border-radius: 50%;
-            border: 2px solid white;
-            margin: 0 5px;
+            border: 3px solid white;
             cursor: pointer;
-            transition: transform 0.2s;
+            transition: var(--transition);
+            box-shadow: var(--shadow-md);
         }
-        
+
         .theme-btn:hover {
-            transform: scale(1.1);
+            transform: scale(1.12);
         }
-        
-        footer {
-            text-align: center;
-            margin-top: 3rem;
-            padding: 1rem;
-            color: #666;
-            font-size: 0.9rem;
+
+        .theme-btn.active {
+            border-color: var(--dark);
+            transform: scale(1.08);
         }
-        
+
         @media (max-width: 768px) {
-            .container {
-                padding: 1rem;
+            .hero {
+                padding: 50px 16px 70px;
             }
-            
-            h1 {
-                font-size: 2rem;
+
+            .hero h1 {
+                font-size: 30px;
             }
-            
+
+            .hero p {
+                font-size: 16px;
+            }
+
             .apps-grid {
                 grid-template-columns: 1fr;
+                margin-top: -30px;
+                padding: 0 16px;
+            }
+
+            .app-card {
+                padding: 28px 20px;
             }
         }
     </style>
 </head>
 <body>
-    <header>
-        <div class="container">
-            <h1>Caluclate Tax</h1>
-            <p class="subtitle">Temporary Registration or NOC</p>
+    <div class="hero">
+        <h1>Tax Calculator</h1>
+        <p>Vehicle Life Tax & Quarter Tax</p>
+    </div>
+
+    <div class="apps-grid">
+        <div class="app-card">
+            <div class="app-icon">🚗</div>
+            <h3>TR / NOC Life Tax</h3>
+            <p>Calculate life tax for temporary registered or NOC vehicles based on vehicle class and cost</p>
+            <a href="Temporary_Registration_Life tax/index_TR_Life tax.html" class="btn btn-primary">Open Calculator</a>
         </div>
-    </header>
-    
-    <div class="container">
-        <div class="theme-selector">
-            <span>Choose theme: </span>
-            <button class="theme-btn" style="background: #4a6fa5;" onclick="changeTheme('default')"></button>
-            <button class="theme-btn" style="background: #28a745;" onclick="changeTheme('green')"></button>
-            <button class="theme-btn" style="background: #dc3545;" onclick="changeTheme('red')"></button>
-            <button class="theme-btn" style="background: #6f42c1;" onclick="changeTheme('purple')"></button>
-            <button class="theme-btn" style="background: #fd7e14;" onclick="changeTheme('orange')"></button>
-        </div>
-        
-        <div class="apps-grid">
-            <div class="app-card">
-                <div class="app-card-header">					
-					<a href="Temporary_Registration_Life tax\index_TR_Life tax.html" class="btn">Temp Reg Life tax </a>               
-                </div>
-            </div>
-            
-            <div class="app-card">
-                <div class="app-card-header">
-                    <a href="NOC life tax\index_noc_life_tax.html" class="btn">NOC life tax </a>  
-                </div>
-            </div>
-            
-            <div class="app-card">
-                <div class="app-card-header">
-				<a href="QuarterTax.html" class="btn">NOC quarter tax </a>  
-                    
-                </div>
-            </div>
+
+        <div class="app-card">
+            <div class="app-icon">📊</div>
+            <h3>Quarter Tax</h3>
+            <p>Calculate quarterly tax for goods carriers, tractors, trailers and more</p>
+            <a href="QuarterTax.html" class="btn btn-primary">Open Calculator</a>
         </div>
     </div>
-    
-    <footer>
-        <p>© 2023 My Web Apps Portal. All rights reserved.</p>
+
+    <div class="theme-section">
+        <h3>Choose Theme</h3>
+        <div class="theme-buttons">
+            <button class="theme-btn active" style="background: linear-gradient(135deg, #1e40af, #0ea5e9);" onclick="changeTheme('default')" title="Blue"></button>
+            <button class="theme-btn" style="background: linear-gradient(135deg, #16a34a, #10b981);" onclick="changeTheme('green')" title="Green"></button>
+            <button class="theme-btn" style="background: linear-gradient(135deg, #dc2626, #f97316);" onclick="changeTheme('red')" title="Red"></button>
+            <button class="theme-btn" style="background: linear-gradient(135deg, #7c3aed, #a855f7);" onclick="changeTheme('purple')" title="Purple"></button>
+            <button class="theme-btn" style="background: linear-gradient(135deg, #d97706, #f59e0b);" onclick="changeTheme('orange')" title="Orange"></button>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>Tax Calculator App &copy; 2024</p>
     </footer>
-    
+
     <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('./sw.js')
+                .then(reg => console.log('Service Worker registered'))
+                .catch(err => console.log('Service Worker registration failed'));
+        }
+
         function changeTheme(theme) {
             const root = document.documentElement;
-            
+            document.querySelectorAll('.theme-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
             switch(theme) {
                 case 'green':
-                    root.style.setProperty('--primary-color', '#28a745');
-                    root.style.setProperty('--secondary-color', '#218838');
-                    root.style.setProperty('--accent-color', '#5cb85c');
+                    root.style.setProperty('--primary', '#16a34a');
+                    root.style.setProperty('--primary-dark', '#15803d');
+                    root.style.setProperty('--primary-light', '#22c55e');
+                    root.style.setProperty('--gradient', 'linear-gradient(135deg, #16a34a, #10b981)');
                     break;
                 case 'red':
-                    root.style.setProperty('--primary-color', '#dc3545');
-                    root.style.setProperty('--secondary-color', '#c82333');
-                    root.style.setProperty('--accent-color', '#e4606d');
+                    root.style.setProperty('--primary', '#dc2626');
+                    root.style.setProperty('--primary-dark', '#b91c1c');
+                    root.style.setProperty('--primary-light', '#ef4444');
+                    root.style.setProperty('--gradient', 'linear-gradient(135deg, #dc2626, #f97316)');
                     break;
                 case 'purple':
-                    root.style.setProperty('--primary-color', '#6f42c1');
-                    root.style.setProperty('--secondary-color', '#5a3d9a');
-                    root.style.setProperty('--accent-color', '#9370db');
+                    root.style.setProperty('--primary', '#7c3aed');
+                    root.style.setProperty('--primary-dark', '#6d28d9');
+                    root.style.setProperty('--primary-light', '#a855f7');
+                    root.style.setProperty('--gradient', 'linear-gradient(135deg, #7c3aed, #a855f7)');
                     break;
                 case 'orange':
-                    root.style.setProperty('--primary-color', '#fd7e14');
-                    root.style.setProperty('--secondary-color', '#e36209');
-                    root.style.setProperty('--accent-color', '#ff9966');
+                    root.style.setProperty('--primary', '#d97706');
+                    root.style.setProperty('--primary-dark', '#b45309');
+                    root.style.setProperty('--primary-light', '#f59e0b');
+                    root.style.setProperty('--gradient', 'linear-gradient(135deg, #d97706, #f59e0b)');
                     break;
-                default: // default blue theme
-                    root.style.setProperty('--primary-color', '#4a6fa5');
-                    root.style.setProperty('--secondary-color', '#166088');
-                    root.style.setProperty('--accent-color', '#4fc3f7');
+                default:
+                    root.style.setProperty('--primary', '#1e40af');
+                    root.style.setProperty('--primary-dark', '#1e3a8a');
+                    root.style.setProperty('--primary-light', '#3b82f6');
+                    root.style.setProperty('--gradient', 'linear-gradient(135deg, #1e40af, #0ea5e9)');
             }
         }
     </script>

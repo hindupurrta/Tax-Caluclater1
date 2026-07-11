@@ -55,8 +55,8 @@ function calculateTax() {
     
     // Display summary info
     document.getElementById('summaryInfo').innerHTML = `
-        <div><strong>Original Tax:</strong> ₹${originalTax.toFixed(2)}</div>
-        <div><strong>Base Tax:</strong> ₹${baseTaxRate.toFixed(2)} ${isArticulated ? '(25% discount applied)' : ''}</div>
+        <div><strong>Original Tax:</strong> Rs. ${originalTax.toFixed(2)}</div>
+        <div><strong>Base Tax:</strong> Rs. ${baseTaxRate.toFixed(2)} ${isArticulated ? '(25% discount applied)' : ''}</div>
         <div><strong>Laden Weight:</strong> ${weight} kg</div>
         <div><strong>Vehicle Type:</strong> ${isArticulated ? 'Articulated' : 'Standard'}</div>
         <div><strong>Penalty Mode:</strong> ${highPenalty ? '200% (Detection Case)' : 'Standard'}</div>
@@ -110,9 +110,9 @@ function calculateTax() {
             <td>Q${q.quarter}</td>
             <td>${formatDate(q.startDate)} to ${formatDate(q.endDate)}</td>
             <td class="month-count">${months}</td>
-            <td>₹${calculatedTax.toFixed(2)}</td>
-            <td>₹${penalty.toFixed(2)} (${penaltyRate * 100}%)</td>
-            <td>₹${quarterTotal.toFixed(2)}</td>
+            <td>Rs. ${calculatedTax.toFixed(2)}</td>
+            <td>Rs. ${penalty.toFixed(2)} (${penaltyRate * 100}%)</td>
+            <td>Rs. ${quarterTotal.toFixed(2)}</td>
         `;
         resultsBody.appendChild(row);
     });
@@ -123,9 +123,9 @@ function calculateTax() {
     totalRow.style.backgroundColor = '#f2f2f2';
     totalRow.innerHTML = `
         <td colspan="3">Total Quarters: ${quarters.length}</td>
-        <td>₹${calculationData.totals.calculatedTax.toFixed(2)}</td>
-        <td>₹${calculationData.totals.penalty.toFixed(2)}</td>
-        <td>₹${calculationData.totals.total.toFixed(2)}</td>
+        <td>Rs. ${calculationData.totals.calculatedTax.toFixed(2)}</td>
+        <td>Rs. ${calculationData.totals.penalty.toFixed(2)}</td>
+        <td>Rs. ${calculationData.totals.total.toFixed(2)}</td>
     `;
     resultsBody.appendChild(totalRow);
     
@@ -140,14 +140,14 @@ function exportToExcel() {
     
     // Add summary info
     csvContent += "Goods Carrier Tax Calculation\r\n\r\n";
-    csvContent += `Original Tax,₹${calculationData.originalTax.toFixed(2)}\r\n`;
-    csvContent += `Base Tax,₹${calculationData.baseTax.toFixed(2)} ${calculationData.isArticulated ? '(25% discount applied)' : ''}\r\n`;
+    csvContent += `Original Tax,Rs. ${calculationData.originalTax.toFixed(2)}\r\n`;
+    csvContent += `Base Tax,Rs. ${calculationData.baseTax.toFixed(2)} ${calculationData.isArticulated ? '(25% discount applied)' : ''}\r\n`;
     csvContent += `Laden Weight,${calculationData.weight} kg\r\n`;
     csvContent += `Vehicle Type,${calculationData.isArticulated ? 'Articulated' : 'Standard'}\r\n`;
     csvContent += `Penalty Mode,${calculationData.highPenalty ? '200% (Detection Case)' : 'Standard'}\r\n\r\n`;
     
     // Add table headers
-    csvContent += "Quarter,Period,Months,Calculated Tax (₹),Penalty (₹),Penalty Rate,Total (₹)\r\n";
+    csvContent += "Quarter,Period,Months,Calculated Tax (Rs.),Penalty (Rs.),Penalty Rate,Total (Rs.)\r\n";
     
     // Add quarter data
     calculationData.quarters.forEach(q => {

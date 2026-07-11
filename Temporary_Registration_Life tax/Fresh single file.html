@@ -193,17 +193,17 @@
             
             <div class="result-item tax">
                 <span>Tax Amount (<span id="taxRate">0</span>%)</span>
-                <span id="taxAmount">₹0</span>
+                <span id="taxAmount">Rs. 0</span>
             </div>
             
             <div class="result-item penalty">
                 <span>Penalty (<span id="penaltyRate">0</span>%)</span>
-                <span id="penaltyAmount">₹0</span>
+                <span id="penaltyAmount">Rs. 0</span>
             </div>
             
             <div class="result-item total">
                 <span>Total Payable</span>
-                <span id="totalAmount">₹0</span>
+                <span id="totalAmount">Rs. 0</span>
             </div>
         </div>
     </div>
@@ -392,12 +392,7 @@
         
         function displayResults(taxInfo, penaltyInfo) {
             // Format numbers with Indian comma separators
-            const formatter = new Intl.NumberFormat('en-IN', {
-                style: 'currency',
-                currency: 'INR',
-                minimumFractionDigits: 0, // Changed to 0 since we're rounding to tens
-                maximumFractionDigits: 0
-            });
+            const formatter = new Intl.NumberFormat('en-IN');
             
             document.getElementById('taxRate').textContent = taxInfo.taxRate;
             document.getElementById('taxAmount').textContent = formatter.format(taxInfo.taxAmount);
